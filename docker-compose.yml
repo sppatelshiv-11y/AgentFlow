@@ -1,0 +1,111 @@
+name: agentflow
+x-backend: &backend
+  build: ./backend
+  image: agentflow-backend:live
+  environment: &backend-env
+    PGHOST: postgres
+    PGPORT: "5432"
+    PGDATABASE: ${POSTGRES_DB:-agentflow}
+    PGUSER: ${POSTGRES_USER:-agentflow}
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+    REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    DEMO_CRASH_ENABLED: ${DEMO_CRASH_ENABLED:-false}
+    FIXTURE_DELAY_SECONDS: ${FIXTURE_DELAY_SECONDS:-1}
+    NODE_LEASE_SECONDS: ${NODE_LEASE_SECONDS:-15}
+    DISPATCH_INTERVAL_SECONDS: ${DISPATCH_INTERVAL_SECONDS:-1}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    LIVE_JOB_BOARDS: ${LIVE_JOB_BOARDS:-}
+    LLM_INPUT_USD_PER_MILLION: ${LLM_INPUT_USD_PER_MILLION:-}
+    LLM_OUTPUT_USD_PER_MILLION: ${LLM_OUTPUT_USD_PER_MILLION:-}
+    CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+  networks: [agentflow]
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    init:
+      condition: service_completed_successfully
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-agentflow}
+      POSTGRES_USER: ${POSTGRES_USER:-agentflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init/001_agentflow.sql:/docker-entrypoint-initdb.d/001_agentflow.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks: [agentflow]
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--requirepass", "${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [agentflow]
+  init:
+    <<: *backend
+    command: ["python", "-m", "app.db.bootstrap"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  api:
+    <<: *backend
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  coordinator:
+    <<: *backend
+    command: ["celery", "-A", "app.workers.celery_app:celery_app", "worker", "--pool=prefork", "--concurrency=2", "-Q", "coordinator", "--loglevel=INFO", "--hostname=coordinator@%h"]
+  worker:
+    <<: *backend
+    command: ["celery", "-A", "app.workers.celery_app:celery_app", "worker", "--pool=prefork", "--concurrency=3", "-Q", "agents", "--loglevel=INFO", "--hostname=agents@%h"]
+  dispatcher:
+    <<: *backend
+    command: ["python", "-m", "app.services.dispatcher"]
+
+  frontend:
+    build: ./frontend
+    image: agentflow-frontend:live
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [agentflow]
+
+networks:
+  agentflow:
+volumes:
+  postgres_data:
+  redis_data:

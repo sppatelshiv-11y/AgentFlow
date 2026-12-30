@@ -1,0 +1,9 @@
+scenario,index,workflow_id,status,workflow_duration_s,submit_to_complete_s,client_observed_s,checkpoint_count,attempt_count,recovery_count,search_parallel_overlap,sse_events,unique_jobs,resume_count,fixture_accuracy,llm_tokens,estimated_cost_usd,crash_marker_to_retry_start_s
+baseline,1,b45f67bd-63cf-4f21-aaeb-63298308ea53,passed,3.84,6.271,6.422,8,8,0,True,27,100,10,0.84,0,0.0,
+crash,1,f259ccd7-c319-4628-9a42-1f5ec8969f79,passed,11.113,11.377,11.459,8,9,1,True,34,100,10,0.84,0,0.0,6.086
+baseline,2,46eaf55e-d04a-455e-86d4-8972547226d4,passed,4.286,4.702,5.006,8,8,0,True,27,100,10,0.84,0,0.0,
+crash,2,805e0855-28ae-4ebb-baea-a7af53e9bc83,passed,10.718,10.801,10.891,8,9,1,True,34,100,10,0.84,0,0.0,5.854
+baseline,3,26873183-4731-462d-b5cd-7b464ead5a71,passed,4.598,5.126,5.297,8,8,0,True,27,100,10,0.84,0,0.0,
+crash,3,89499749-d91c-40ce-8808-dd4845bee29b,passed,11.114,11.444,11.638,8,9,1,True,34,100,10,0.84,0,0.0,5.944
+transient_retry,1,c422e878-ea72-41d2-89f9-c2692f3276e4,passed,7.781,8.631,8.821,8,9,0,True,30,100,10,0.84,0,0.0,
+manual_crash,1,b751b78f-917c-4ace-84b7-22f999474ad0,passed,10.682,10.941,11.108,8,9,1,True,34,100,10,0.84,0,0.0,5.904

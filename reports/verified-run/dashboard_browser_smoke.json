@@ -1,0 +1,14 @@
+{
+  "normal": "f779ec3f-78cb-461e-9faf-caa3facfbb8d",
+  "crash": "02550632-461a-4aa9-a1bc-96556a89f43c",
+  "checkpoints": 8,
+  "resume_attempts": 2,
+  "search_attempts": 1,
+  "analysis_attempts": 1,
+  "sse_events_replayed": 35,
+  "recoveries": 1,
+  "console_errors": 0,
+  "sse_reconnected": true,
+  "mobile_no_overflow": true,
+  "status": "passed"
+}

@@ -1,0 +1,12 @@
+fastapi==0.115.14
+uvicorn==0.34.3
+celery[redis]==5.5.3
+langgraph==0.6.11
+langgraph-checkpoint==2.1.2
+langgraph-checkpoint-postgres==2.0.25
+psycopg[binary,pool]==3.3.11
+pydantic==2.14.4
+langchain-core==1.9.8
+langgraph-prebuilt==0.6.5
+langgraph-sdk==0.2.15
+redis==5.2.1

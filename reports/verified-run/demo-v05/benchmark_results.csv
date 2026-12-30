@@ -1,0 +1,5 @@
+scenario,index,workflow_id,status,workflow_duration_s,submit_to_complete_s,client_observed_s,checkpoint_count,attempt_count,recovery_count,search_parallel_overlap,sse_events,unique_jobs,resume_count,fixture_accuracy,llm_tokens,estimated_cost_usd,crash_marker_to_retry_start_s
+baseline,1,3b704ece-7c4a-4f20-8260-c1cca226d3bd,passed,3.483,3.776,3.933,8,8,0,True,27,100,10,0.84,0,0.0,
+crash,1,2e0877c0-84f8-408b-a6af-292a4d3a7a1a,passed,9.744,9.811,9.872,8,9,1,True,34,100,10,0.84,0,0.0,5.796
+transient_retry,1,b054d0a4-6599-42b1-8e30-8697814ee9c3,passed,5.95,6.105,6.218,8,9,0,True,30,100,10,0.84,0,0.0,
+manual_crash,1,ae655e1c-25cc-44bc-b85d-3d0ce2a7c2b1,passed,9.708,9.9,9.998,8,9,1,True,34,100,10,0.84,0,0.0,5.811

@@ -1,0 +1,171 @@
+{
+  "test_type": "actual public read-only ATS HTTP requests (no LLM)",
+  "fetched_at": "2026-12-30T19:34:33.877818+00:00",
+  "sources": [
+    {
+      "board": "greenhouse:stripe",
+      "status": "ok",
+      "count": 13
+    },
+    {
+      "board": "greenhouse:cloudflare",
+      "status": "ok",
+      "count": 8
+    },
+    {
+      "board": "greenhouse:databricks",
+      "status": "ok",
+      "count": 11
+    },
+    {
+      "board": "greenhouse:mongodb",
+      "status": "ok",
+      "count": 6
+    },
+    {
+      "board": "greenhouse:rubrik",
+      "status": "ok",
+      "count": 10
+    },
+    {
+      "board": "greenhouse:datadog",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "board": "greenhouse:coinbase",
+      "status": "ok",
+      "count": 9
+    },
+    {
+      "board": "greenhouse:reddit",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:duolingo",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "board": "greenhouse:discord",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:canonical",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:postman",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:razorpay",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:browserstack",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:meesho",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:phonepe",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:clevertap",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "greenhouse:gitlab",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "board": "lever:palantir",
+      "status": "ok",
+      "count": 46
+    },
+    {
+      "board": "lever:zoox",
+      "status": "ok",
+      "count": 18
+    },
+    {
+      "board": "lever:scaleai",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "lever:swiggy",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "lever:nielsen",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "board": "lever:atlassian",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "ashby:ramp",
+      "status": "ok",
+      "count": 5
+    },
+    {
+      "board": "ashby:cursor",
+      "status": "unavailable",
+      "error": "Provider HTTP 404",
+      "count": 0
+    },
+    {
+      "board": "ashby:openai",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "board": "ashby:notion",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "board": "ashby:replit",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "board": "ashby:perplexity",
+      "status": "ok",
+      "count": 3
+    }
+  ],
+  "successful_boards": 20,
+  "total_boards": 30,
+  "unique_technical_internship_postings_before_cap": 138,
+  "selected_for_analysis": 100,
+  "note": "Unverified relevance and eligibility; inventory changes."
+}

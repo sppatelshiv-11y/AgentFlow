@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "provider_transport": "mocked",
+  "workflow": "e24f41fc-3493-4a7e-be41-d01500fab403",
+  "job_count": 27,
+  "resume_count": 10,
+  "checkpoints": 8,
+  "attempt_counts": {
+    "analysis": 2,
+    "evaluation": 1,
+    "planner": 1,
+    "resume": 1,
+    "search": 1,
+    "search.a": 1,
+    "search.b": 1,
+    "search.c": 1
+  },
+  "validated_llm_cache_rows": 3,
+  "llm_transport_calls": [
+    "analysis-20",
+    "analysis-7",
+    "analysis-7",
+    "resume"
+  ],
+  "accepted_prompt_tokens": 300,
+  "accepted_completion_tokens": 180
+}
